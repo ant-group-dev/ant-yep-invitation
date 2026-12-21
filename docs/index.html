@@ -10,6 +10,10 @@
     <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
     <link rel="preload" as="image" href="assets/pages/cover.webp">
     <link rel="preload" as="script" href="app.js">
+    <link rel="preload" as="image" href="assets/logos/ant-group.png">
+    <link rel="preload" as="image" href="assets/logos/ant-edu.png">
+    <link rel="preload" as="image" href="assets/logos/beta-music.png">
+    <link rel="preload" as="image" href="assets/logos/envelope-seal.png">
     <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         * {
@@ -1514,6 +1518,12 @@
     <script src="config.js"></script>
     <script>
         // Lấy dữ liệu khách từ Apps Script API theo mã k trong link, rồi mới chạy app.js.
+        var YEP_LOGOS = {
+            LOGO_ANT_GROUP: "assets/logos/ant-group.png",
+            LOGO_ANT_EDU: "assets/logos/ant-edu.png",
+            LOGO_BETA_MUSIC: "assets/logos/beta-music.png",
+            LOGO_ENVELOPE_SEAL: "assets/logos/envelope-seal.png"
+        };
         function yepApi(params) {
             var q = new URLSearchParams(Object.assign({ api: "1" }, params));
             return fetch(window.YEP_API + "?" + q, { cache: "no-store" })
@@ -1531,6 +1541,9 @@
             var app = document.createElement("script");
             app.src = "app.js";
             yepApi({ k: k }).then(function (data) {
+                // Logo giống nhau cho mọi khách: dùng file tĩnh trong assets/logos (đã tải sẵn ở <head>).
+                data.assets = data.assets || {};
+                Object.keys(YEP_LOGOS).forEach(function (key) { data.assets[key] = YEP_LOGOS[key]; });
                 window.YEP_DATA = data;
                 document.body.appendChild(app);
             }).catch(function (err) {

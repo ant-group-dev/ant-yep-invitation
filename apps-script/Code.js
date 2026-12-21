@@ -208,7 +208,7 @@ function yepGuestName_(r) {
     return (gender === "nam" ? "Mr. " : gender === "nữ" ? "Ms. " : "") + name;
 }
 // Web App giờ chỉ là API JSON cho trang GitHub Pages:
-//   ?api=1&k=<mã>             → dữ liệu khách (kèm sẵn logo để bìa hiện ngay)
+//   ?api=1&k=<mã>             → dữ liệu khách (logo nằm sẵn trên Pages: docs/assets/logos)
 //   ?api=1&k=<mã>&asset=<KEY> → data URL của một tài nguyên (avatar, nhạc, …)
 // Link cũ dạng .../exec?k=<mã> được chuyển sang trang mới.
 function doGet(e) {
@@ -245,27 +245,6 @@ function yepRedirect_(k) {
         .setTitle("ANT GROUP | Year End Party 2026")
         .addMetaTag("viewport", "width=device-width, initial-scale=1");
 }
-const YEP_LOGO_KEYS = [
-    "LOGO_ANT_GROUP",
-    "LOGO_ANT_EDU",
-    "LOGO_BETA_MUSIC",
-    "LOGO_ENVELOPE_SEAL",
-];
-// Logo giống nhau cho mọi khách: cache 1 giờ, khóa theo link nên đổi link là làm mới ngay.
-function yepCachedLogo_(key, input) {
-    const cache = CacheService.getScriptCache();
-    const id =
-        "logo:" +
-        Utilities.base64EncodeWebSafe(
-            Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, key + "|" + input),
-        );
-    const hit = cache.get(id);
-    if (hit) return hit;
-    const a = yepInspectAsset_(input, true, "image");
-    if (!a.ok) return "";
-    if (a.data.length < 100000) cache.put(id, a.data, 3600);
-    return a.data;
-}
 function yepPayload_(k) {
     const { r } = yepFind_(k),
         c = yepConfig_(),
@@ -291,15 +270,6 @@ function yepPayload_(k) {
             (/^https:\/\//i.test(c[x]) || /^[\w-]{20,}$/.test(c[x])),
     );
     if (r[6]) available.push("AVATAR");
-    YEP_LOGO_KEYS.forEach((key) => {
-        if (!available.includes(key)) return;
-        try {
-            const v = yepCachedLogo_(key, c[key]);
-            if (v) assets[key] = v;
-        } catch (err) {
-            console.warn(key, err);
-        }
-    });
     return {
         k,
         name: r[1],
