@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-version="V69">
+<html lang="vi" data-version="V70">
 
 <head>
     <meta charset="utf-8">
@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://script.google.com">
     <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
     <link rel="preload" as="image" href="assets/pages/cover.webp">
-    <link rel="preload" as="script" href="app.js?v=69">
+    <link rel="preload" as="script" href="app.js?v=70">
     <link rel="preload" as="image" href="assets/logos/ant-group.png">
     <link rel="preload" as="image" href="assets/logos/ant-edu.png">
     <link rel="preload" as="image" href="assets/logos/beta-music.png">
@@ -1515,7 +1515,7 @@
     <script>(function () { try { history.scrollRestoration = 'manual' } catch (e) { }; var m = document.getElementById('main'); function fail() { if (!window.YEP_HALT && !m.querySelector('.frame')) { var b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Tải lại thư mời'; b.onclick = function () { location.reload() }; var n = document.createElement('div'); n.className = 'status'; n.textContent = 'Chưa thể khởi tạo thư mời. Vui lòng thử lại.'; n.append(b); var sec = document.createElement('section'); sec.append(n); m.replaceChildren(sec); } } window.addEventListener('error', function (e) { if (e instanceof ErrorEvent) fail() }); window.addEventListener('unhandledrejection', fail); setTimeout(function () { if (!m.querySelector('.frame') && !m.querySelector('#cover')) fail() }, 15000) })();</script>
     <audio id="audio" loop preload="none"></audio><button id="music" class="music" hidden
         aria-label="Bật tắt nhạc">♫</button>
-    <script src="config.js?v=69"></script>
+    <script src="config.js?v=70"></script>
     <script>
         // Lấy dữ liệu khách từ Apps Script API theo mã k trong link, rồi mới chạy app.js.
         var YEP_LOGOS = {
@@ -1533,14 +1533,31 @@
         }
         (function () {
             var boot = document.querySelector("#boot43 .status");
-            var k = new URLSearchParams(location.search).get("k") || "";
+            var params = new URLSearchParams(location.search);
+            var k = params.get("k") || "";
+            // Bản demo (?demo): dữ liệu khách mẫu, không gọi Apps Script.
+            if (params.has("demo")) {
+                yepApi = function () { return Promise.reject(Error("demo")); };
+                window.YEP_DATA = {
+                    k: "", name: "Nguyễn Văn An", displayName: "Mr. Nguyễn Văn An",
+                    title: "Giám đốc", company: "ANT GROUP", avatar: "",
+                    assets: Object.assign({
+                        MAP_URL: "https://www.google.com/maps/place/Thanh+Th%E1%BB%A7y+Palace/@20.979913,105.8450875,17z"
+                    }, YEP_LOGOS),
+                    available: []
+                };
+                var demo = document.createElement("script");
+                demo.src = "app.js?v=70";
+                document.body.appendChild(demo);
+                return;
+            }
             if (!/^[a-f0-9]{64}$/i.test(k)) {
                 window.YEP_HALT = true;
                 boot.textContent = "Vui lòng mở thư mời bằng link cá nhân trong email của Ban tổ chức.";
                 return;
             }
             var app = document.createElement("script");
-            app.src = "app.js?v=69";
+            app.src = "app.js?v=70";
             yepApi({ k: k }).then(function (data) {
                 // Logo và nhạc giống nhau cho mọi khách: dùng file tĩnh trong assets/ (có cache, nhạc phát dần khi đang tải).
                 data.assets = data.assets || {};
