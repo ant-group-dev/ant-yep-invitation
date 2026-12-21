@@ -13,7 +13,7 @@ Thư mời cá nhân cho từng khách tại **https://gala.ant-group.net/?k=&lt
 | `docs/index.html` | Trang thư mời: CSS, bộ tải dữ liệu theo `?k=` |
 | `docs/app.js` | Dựng 6 trang thư mời, hiệu ứng, nhạc |
 | `docs/config.js` | `YEP_API`: URL Web App Apps Script (kết thúc `/exec`). Sửa file này hoặc `app.js` thì tăng `?v=` trong `index.html` để không dính cache |
-| `docs/assets/` | Ảnh nền trang (`pages/`), logo (`logos/`, đổi logo thì thay file ở đây), logo vá (`brand/`), header, ly rượu (`toast/`) |
+| `docs/assets/` | Ảnh nền trang (`pages/`), logo (`logos/`) và nhạc nền (`music/`): đổi thì thay file ở đây, logo vá (`brand/`), header, ly rượu (`toast/`) |
 | `docs/CNAME` | Domain riêng `gala.ant-group.net` |
 | `apps-script/Code.js` | Menu trong Sheet (tạo link, gửi email, kiểm tra link) và API `doGet` |
 
@@ -22,7 +22,7 @@ Thư mời cá nhân cho từng khách tại **https://gala.ant-group.net/?k=&lt
 | Gọi | Trả về |
 | --- | --- |
 | `…/exec?api=1&k=<mã>` | Tên, chức danh, công ty, danh sách tài nguyên |
-| `…/exec?api=1&k=<mã>&asset=<KEY>` | Data URL của `AVATAR`, `BACKGROUND_MUSIC`, … |
+| `…/exec?api=1&k=<mã>&asset=<KEY>` | Data URL của `AVATAR` |
 | `…/exec?k=<mã>` (link cũ) | Trang chuyển sang `gala.ant-group.net/?k=<mã>` |
 
 Mã `k` gồm 64 ký tự hex ngẫu nhiên, nằm ở cột H của Sheet. Không có mã thì không lấy được dữ liệu khách.
@@ -50,4 +50,4 @@ Muốn dùng domain khác thì thêm dòng `INVITE_URL` vào tab **Thiết lập
 
 - **Danh sách tham gia Tất niên**: dữ liệu từ dòng 4, các cột A–L. B: tên, C: chức danh, E: email,
   F: công ty, G: avatar, H: link thư mời, I: trạng thái gửi, L: giới tính.
-- **Thiết lập**: cột B là mã (`INVITE_URL`, `MAP_URL`, `BACKGROUND_MUSIC`, …), cột C là giá trị hoặc link Drive.
+- **Thiết lập**: cột B là mã (`INVITE_URL`, `MAP_URL`, …), cột C là giá trị hoặc link Drive.

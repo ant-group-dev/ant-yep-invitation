@@ -209,7 +209,7 @@ function yepGuestName_(r) {
 }
 // Web App giờ chỉ là API JSON cho trang GitHub Pages:
 //   ?api=1&k=<mã>             → dữ liệu khách (logo nằm sẵn trên Pages: docs/assets/logos)
-//   ?api=1&k=<mã>&asset=<KEY> → data URL của một tài nguyên (avatar, nhạc, …)
+//   ?api=1&k=<mã>&asset=<KEY> → data URL của một tài nguyên (avatar)
 // Link cũ dạng .../exec?k=<mã> được chuyển sang trang mới.
 function doGet(e) {
     const p = (e && e.parameter) || {};

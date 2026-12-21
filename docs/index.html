@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-version="V67">
+<html lang="vi" data-version="V68">
 
 <head>
     <meta charset="utf-8">
@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://script.google.com">
     <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
     <link rel="preload" as="image" href="assets/pages/cover.webp">
-    <link rel="preload" as="script" href="app.js?v=67">
+    <link rel="preload" as="script" href="app.js?v=68">
     <link rel="preload" as="image" href="assets/logos/ant-group.png">
     <link rel="preload" as="image" href="assets/logos/ant-edu.png">
     <link rel="preload" as="image" href="assets/logos/beta-music.png">
@@ -1515,14 +1515,15 @@
     <script>(function () { try { history.scrollRestoration = 'manual' } catch (e) { }; var m = document.getElementById('main'); function fail() { if (!window.YEP_HALT && !m.querySelector('.frame')) { var b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Tải lại thư mời'; b.onclick = function () { location.reload() }; var n = document.createElement('div'); n.className = 'status'; n.textContent = 'Chưa thể khởi tạo thư mời. Vui lòng thử lại.'; n.append(b); var sec = document.createElement('section'); sec.append(n); m.replaceChildren(sec); } } window.addEventListener('error', function (e) { if (e instanceof ErrorEvent) fail() }); window.addEventListener('unhandledrejection', fail); setTimeout(function () { if (!m.querySelector('.frame') && !m.querySelector('#cover')) fail() }, 15000) })();</script>
     <audio id="audio" loop preload="none"></audio><button id="music" class="music" hidden
         aria-label="Bật tắt nhạc">♫</button>
-    <script src="config.js?v=67"></script>
+    <script src="config.js?v=68"></script>
     <script>
         // Lấy dữ liệu khách từ Apps Script API theo mã k trong link, rồi mới chạy app.js.
         var YEP_LOGOS = {
             LOGO_ANT_GROUP: "assets/logos/ant-group.png",
             LOGO_ANT_EDU: "assets/logos/ant-edu.png",
             LOGO_BETA_MUSIC: "assets/logos/beta-music.png",
-            LOGO_ENVELOPE_SEAL: "assets/logos/envelope-seal.png"
+            LOGO_ENVELOPE_SEAL: "assets/logos/envelope-seal.png",
+            BACKGROUND_MUSIC: "assets/music/background.mp3"
         };
         function yepApi(params) {
             var q = new URLSearchParams(Object.assign({ api: "1" }, params));
@@ -1539,9 +1540,9 @@
                 return;
             }
             var app = document.createElement("script");
-            app.src = "app.js?v=67";
+            app.src = "app.js?v=68";
             yepApi({ k: k }).then(function (data) {
-                // Logo giống nhau cho mọi khách: dùng file tĩnh trong assets/logos (đã tải sẵn ở <head>).
+                // Logo và nhạc giống nhau cho mọi khách: dùng file tĩnh trong assets/ (có cache, nhạc phát dần khi đang tải).
                 data.assets = data.assets || {};
                 Object.keys(YEP_LOGOS).forEach(function (key) { data.assets[key] = YEP_LOGOS[key]; });
                 window.YEP_DATA = data;
