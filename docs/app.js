@@ -242,7 +242,7 @@ function musicUi55(){
  button55.title=label;button55.setAttribute('aria-label',label);button55.setAttribute('aria-pressed',String(playing));
 }
 function stopRamp55(){cancelAnimationFrame(music55.ramp);music55.ramp=0;}
-function fade55(){stopRamp55();const start=performance.now();const tick=now=>{if(audio55.paused||!music55.wanted)return;audio55.volume=Math.min(.4,.4*(now-start)/2000);if(now-start<2000)music55.ramp=requestAnimationFrame(tick);else music55.ramp=0;};music55.ramp=requestAnimationFrame(tick);}
+function fade55(){stopRamp55();const start=performance.now();const tick=now=>{if(audio55.paused||!music55.wanted)return;audio55.volume=Math.max(0,Math.min(.4,.4*(now-start)/2000));if(now-start<2000)music55.ramp=requestAnimationFrame(tick);else music55.ramp=0;};music55.ramp=requestAnimationFrame(tick);}
 function playMusic55(){
  if(!music55.wanted||!music55.loaded||!audio55.paused)return;
  const attempt=++music55.attempt;music55.blocked=false;audio55.volume=0;
