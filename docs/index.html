@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="vi" data-version="V66">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>ANT GROUP | Year End Party 2026</title>
+    <link rel="preconnect" href="https://script.google.com">
+    <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+    <link rel="preload" as="image" href="assets/pages/cover.webp">
+    <link rel="preload" as="script" href="app.js">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #030d20;
+            color: white;
+            font-family: Lora, Georgia, serif
+        }
+
+        button,
+        a {
+            font: inherit;
+            cursor: pointer
+        }
+
+        main {
+            height: 100dvh;
+            overflow-y: auto;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth
+        }
+
+        section {
+            height: 100dvh;
+            scroll-snap-align: start;
+            display: grid;
+            place-items: center;
+            position: relative;
+            overflow: hidden
+        }
+
+        section[hidden],
+        button[hidden] {
+            display: none
+        }
+
+        .frame {
+            position: relative;
+            container-type: inline-size;
+            flex: none
+        }
+
+        .frame>img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain
+        }
+
+        .overlay {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center
+        }
+
+        .portrait {
+            border-radius: 50%;
+            overflow: hidden;
+            color: #14324e;
+            font-size: 8cqw;
+            background: transparent
+        }
+
+        .portrait img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .guesttext {
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 1.3cqw;
+            line-height: 1.2;
+            overflow: hidden;
+            padding: 0 1cqw
+        }
+
+        .guesttext strong {
+            font-weight: 400;
+            line-height: 1.16;
+            max-width: 100%;
+            overflow-wrap: anywhere
+        }
+
+        .guesttext span {
+            font-size: 3.2cqw;
+            max-width: 100%;
+            overflow-wrap: anywhere
+        }
+
+        .hot {
+            border: 0;
+            background: transparent;
+            color: transparent
+        }
+
+        .hot:focus-visible {
+            outline: 2px solid gold
+        }
+
+        .btn,
+        .nav {
+            border: 1px solid #d9b77c;
+            border-radius: 30px;
+            color: #f1d9ae;
+            background: #071a32e8;
+            padding: 8px 16px;
+            text-decoration: none
+        }
+
+        .nav {
+            position: absolute;
+            bottom: 1.4%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.9cqw;
+            white-space: nowrap;
+            padding: 1.3cqw 3cqw
+        }
+
+        .status {
+            color: #e6c58d;
+            text-align: center;
+            padding: 24px;
+            max-width: 350px;
+            font-size: 14px;
+            line-height: 1.6
+        }
+
+        .status button {
+            display: block;
+            margin: 14px auto
+        }
+
+        .music {
+            visibility: hidden;
+            position: fixed;
+            bottom: 14px;
+            right: 14px;
+            z-index: 10;
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            background: #10243c;
+            color: #e8c68a;
+            border: 1px solid #d9b77c
+        }
+
+        .mapImage {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            cursor: zoom-in
+        }
+
+        .maplink {
+            font-size: 3cqw;
+            padding: 1.3cqw 3cqw
+        }
+
+        .dressTitle {
+            font-size: 3.5cqw;
+            font-weight: 500;
+            letter-spacing: .08em;
+            color: #fff
+        }
+
+        .swatches {
+            display: flex;
+            gap: 4cqw;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.3cqw
+        }
+
+        .swatches i {
+            display: block;
+            width: 5cqw;
+            height: 5cqw;
+            border-radius: 50%;
+            border: 1px solid #d6bb87;
+            margin: 0 auto 1cqw
+        }
+
+        dialog {
+            background: #06182e;
+            color: #fff;
+            border: 1px solid #d9b77c;
+            max-width: 96vw;
+            max-height: 96dvh;
+            padding: 12px
+        }
+
+        dialog::backdrop {
+            background: #000c
+        }
+
+        dialog img {
+            display: block;
+            max-width: 88vw;
+            max-height: 82dvh;
+            object-fit: contain;
+            margin: auto
+        }
+
+        dialog button {
+            display: block;
+            margin: 10px auto 0
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            main {
+                scroll-behavior: auto
+            }
+        }
+
+        /* Trang sự kiện: cắt nhẹ viền trắng nằm trong ảnh nguồn, không đổi các trang khác. */
+        #event .frame {
+            overflow: hidden
+        }
+
+        #event .frame>img,
+        #event .frame>.eventArtwork {
+            display: block;
+            width: 100%;
+            height: 100%;
+            transform: none;
+            clip-path: none;
+            border: 0;
+            outline: 0;
+            box-shadow: none
+        }
+
+        #event .eventAddress {
+            font-size: 3.15cqw;
+            line-height: 1.2;
+            color: #fff;
+            white-space: nowrap;
+            text-shadow: 0 1px 3px #0008;
+            pointer-events: none
+        }
+
+        /* Dresscode không nền, không viền, chỉ chữ và bảng màu. */
+        #event .dressPanel {
+            flex-direction: column;
+            justify-content: center;
+            gap: 2.1cqw;
+            padding: 0;
+            background: none;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            color: #fff;
+            text-shadow: 0 1px 5px #000b
+        }
+
+        #event .dressPanel .dressTitle {
+            font-size: 3.5cqw;
+            letter-spacing: .18em;
+            font-weight: 600;
+            color: #f1dfb7;
+            line-height: 1.1
+        }
+
+        #event .dressPanel .swatches {
+            width: 36cqw;
+            max-width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0;
+            font-size: 2.65cqw;
+            line-height: 1.2
+        }
+
+        #event .dressPanel .swatches>div {
+            min-width: 0;
+            white-space: nowrap;
+            text-shadow: 0 1px 3px #000, 0 2px 6px #020b18
+        }
+
+        #event .dressPanel .swatches i {
+            width: 7cqw;
+            height: 7cqw;
+            border: 1.5px solid #d6bb87;
+            margin: 0 auto 1.2cqw;
+            box-shadow: 0 2px 7px #0005
+        }
+
+        /* V13: sơ đồ trong suốt, không đặt khung trắng hay panel lên nền thiệp. */
+        #seating .mapImage {
+            display: block;
+            filter: drop-shadow(0 1px 2px #000a)
+        }
+
+        #seating .mapHint {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 79%;
+            text-align: center;
+            color: #f1dfb7;
+            font-size: 2.5cqw;
+            text-shadow: 0 1px 4px #000
+        }
+
+        /* V15: cinematic motion, isolated from artwork and layout. */
+        section {
+            perspective: 1400px;
+            isolation: isolate
+        }
+
+        .frame {
+            transform-style: preserve-3d;
+            will-change: transform;
+            transition: transform .24s ease-out
+        }
+
+        .frame.motion-enter {
+            animation: cinematic-in .8s cubic-bezier(.2, .75, .2, 1) both
+        }
+
+        @keyframes cinematic-in {
+            from {
+                opacity: 0;
+                transform: translateY(18px) rotateX(8deg) scale(.975)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0) scale(1)
+            }
+        }
+
+        .frame.motion-open {
+            animation: cinematic-open .48s ease-in both;
+            pointer-events: none
+        }
+
+        @keyframes cinematic-open {
+            to {
+                opacity: 0;
+                transform: rotateY(-9deg) scale(1.035)
+            }
+        }
+
+        .fx-stars {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 2
+        }
+
+        .fx-stars i {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            border-radius: 50%;
+            background: #d8edff;
+            box-shadow: 0 0 6px #8fd5ff;
+            animation: star-drift var(--dur) linear infinite;
+            animation-delay: var(--delay);
+            opacity: 0
+        }
+
+        @keyframes star-drift {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 12px, 0)
+            }
+
+            35% {
+                opacity: .65
+            }
+
+            75% {
+                opacity: .35
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate3d(8px, -38px, 0)
+            }
+        }
+
+        section:not(.motion-active) .fx-stars i {
+            animation-play-state: paused
+        }
+
+        .motion-active .guesttext strong {
+            animation: guest-reveal .65s .15s both
+        }
+
+        @keyframes guest-reveal {
+            from {
+                opacity: 0;
+                transform: translateY(7px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .btn,
+        .nav {
+            transition: filter .2s, box-shadow .2s
+        }
+
+        .btn:hover,
+        .nav:hover {
+            filter: brightness(1.15);
+            box-shadow: 0 0 14px #d9b77c50
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            .frame,
+            .frame.motion-enter,
+            .frame.motion-open,
+            .fx-stars i,
+            .motion-active .guesttext strong {
+                animation: none !important;
+                transition: none !important;
+                transform: none !important
+            }
+
+            .fx-stars {
+                display: none
+            }
+        }
+
+        /* V16: visible, GPU-friendly motion; no changes to image or text coordinates. */
+        .frame {
+            will-change: auto
+        }
+
+        .frame.motion-enter {
+            animation: cinematic-in 1.05s cubic-bezier(.18, .8, .25, 1) both;
+            will-change: transform, opacity
+        }
+
+        @keyframes cinematic-in {
+            0% {
+                opacity: .15;
+                transform: translateY(36px) rotateX(14deg) scale(.92)
+            }
+
+            100% {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        .frame.motion-open {
+            animation: cinematic-open .85s cubic-bezier(.4, 0, .7, 1) both;
+            will-change: transform, opacity
+        }
+
+        @keyframes cinematic-open {
+            0% {
+                opacity: 1;
+                transform: none
+            }
+
+            45% {
+                opacity: 1;
+                transform: rotateY(-12deg) scale(1.035)
+            }
+
+            100% {
+                opacity: 0;
+                transform: rotateY(-24deg) translateZ(80px) scale(1.12)
+            }
+        }
+
+        .fx-stars {
+            z-index: 3;
+            mix-blend-mode: screen
+        }
+
+        .fx-stars i {
+            width: var(--sz);
+            height: var(--sz);
+            background: #e5f6ff;
+            box-shadow: 0 0 9px 2px #77bfff;
+            animation: star-drift var(--dur) linear infinite;
+            animation-delay: var(--delay)
+        }
+
+        @keyframes star-drift {
+            0% {
+                opacity: 0;
+                transform: translate3d(-12px, 32px, 0) scale(.5)
+            }
+
+            25% {
+                opacity: .9
+            }
+
+            65% {
+                opacity: .75
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate3d(25px, -78px, 0) scale(1.4)
+            }
+        }
+
+        .fx-comet {
+            position: absolute;
+            width: 22%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #8ad7ff, #fff);
+            border-radius: 100%;
+            filter: drop-shadow(0 0 5px #82cdff);
+            opacity: 0;
+            animation: comet 5.2s linear infinite;
+            animation-delay: var(--delay);
+            transform: rotate(-34deg)
+        }
+
+        @keyframes comet {
+
+            0%,
+            60% {
+                opacity: 0;
+                translate: -90px 70px
+            }
+
+            65% {
+                opacity: .95
+            }
+
+            81% {
+                opacity: 0;
+                translate: 150px -100px
+            }
+
+            100% {
+                opacity: 0
+            }
+        }
+
+        .cover-aura {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 2;
+            mix-blend-mode: screen;
+            background: radial-gradient(ellipse at 50% 72%, #68b9ff26, transparent 35%);
+            animation: aura 3s ease-in-out infinite
+        }
+
+        @keyframes aura {
+
+            0%,
+            100% {
+                opacity: .25;
+                transform: scale(.96)
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.045)
+            }
+        }
+
+        /* V19: only the extracted envelope and its seal move; artwork stays fixed. */
+        .cover-float {
+            position: absolute;
+            display: block;
+            pointer-events: none;
+            z-index: 4;
+            animation: envelope-float 2.8s ease-in-out infinite;
+            will-change: transform
+        }
+
+        .cover-float canvas {
+            display: block;
+            width: 100%;
+            height: 100%
+        }
+
+        .cover-seal-glow {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 16%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            animation: seal-glow 2.8s ease-in-out infinite
+        }
+
+        @keyframes envelope-float {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-2.1cqw)
+            }
+        }
+
+        @keyframes seal-glow {
+
+            0%,
+            100% {
+                opacity: .15;
+                box-shadow: 0 0 0 0 #ffe9ac00
+            }
+
+            50% {
+                opacity: 1;
+                box-shadow: 0 0 1.7cqw .4cqw #ffe6a0a0, inset 0 0 1cqw #fff3c66b
+            }
+        }
+
+        #cover .frame.motion-open .cover-float,
+        #cover .frame.motion-open .cover-seal-glow {
+            animation-play-state: paused
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            .cover-float,
+            .cover-seal-glow {
+                animation: none !important;
+                transform: none
+            }
+
+            .cover-seal-glow {
+                transform: translate(-50%, -50%);
+                opacity: .25
+            }
+        }
+
+        #cover .hot {
+            z-index: 5
+        }
+
+        .nav,
+        .maplink {
+            z-index: 5
+        }
+
+        .motion-active .nav {
+            animation: nav-glow 2.8s ease-in-out infinite
+        }
+
+        @keyframes nav-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 #d9b77c00
+            }
+
+            50% {
+                box-shadow: 0 0 16px #d9b77c55
+            }
+        }
+
+        section:not(.motion-active) .fx-comet,
+        section:not(.motion-active) .cover-aura {
+            animation-play-state: paused
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            .fx-stars,
+            .cover-aura {
+                display: none !important
+            }
+
+            .motion-active .nav {
+                animation: none !important
+            }
+        }
+
+        /* V20: visible local seal pulse; independent of envelope detection and observer. */
+
+        @keyframes seal-glow {
+
+            0%,
+            100% {
+                opacity: .45;
+                box-shadow: 0 0 .5cqw .15cqw #ffe9ac70
+            }
+
+            50% {
+                opacity: 1;
+                box-shadow: 0 0 2.4cqw .65cqw #ffe6a0dd, inset 0 0 1cqw #fff3c66b
+            }
+        }
+
+        /* V23: only the two glasses and splash move; the original background stays fixed. */
+        #thank .toast-art {
+            position: absolute;
+            pointer-events: none;
+            z-index: 4;
+            overflow: visible
+        }
+
+        #thank .toast-clean {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1
+        }
+
+        .toast-art .glass-l,
+        .toast-art .glass-r,
+        .toast-art .toast-drop {
+            animation-duration: 3.6s;
+            animation-iteration-count: infinite;
+            animation-timing-function: ease-in-out;
+            animation-play-state: paused
+        }
+
+        #thank.motion-active .glass-l,
+        #thank.motion-active .glass-r,
+        #thank.motion-active .toast-drop {
+            animation-play-state: running
+        }
+
+        .toast-art .glass-l {
+            transform-origin: 310px 417px;
+            animation-name: toast-left
+        }
+
+        .toast-art .glass-r {
+            transform-origin: 620px 417px;
+            animation-name: toast-right
+        }
+
+        @keyframes toast-left {
+
+            0%,
+            100% {
+                transform: translate(-8px, 4px) rotate(-4deg)
+            }
+
+            28%,
+            35% {
+                transform: translate(0, -1px) rotate(0)
+            }
+
+            60% {
+                transform: translate(-8px, 4px) rotate(-4deg)
+            }
+        }
+
+        @keyframes toast-right {
+
+            0%,
+            100% {
+                transform: translate(8px, 4px) rotate(4deg)
+            }
+
+            28%,
+            35% {
+                transform: translate(0, -1px) rotate(0)
+            }
+
+            60% {
+                transform: translate(8px, 4px) rotate(4deg)
+            }
+        }
+
+        .toast-art .toast-drop {
+            transform-origin: 465px 152px;
+            animation-name: toast-splash
+        }
+
+        @keyframes toast-splash {
+
+            0%,
+            25%,
+            85%,
+            100% {
+                opacity: 0;
+                transform: translate(0, 12px) scale(.1)
+            }
+
+            30% {
+                opacity: 1;
+                transform: translate(0, 0) scale(.62)
+            }
+
+            46% {
+                opacity: 1;
+                transform: translate(0, -13px) scale(.95)
+            }
+
+            65% {
+                opacity: .12;
+                transform: translate(0, 5px) scale(.82)
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            #thank .toast-art,
+            #thank .toast-clean {
+                display: none !important
+            }
+        }
+
+        /* V24: viền vàng nhỏ, đúng vị trí chấm màu gốc; không sửa pixel nền. */
+        #event .printedSwatch {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            width: 3.8cqw;
+            height: 3.8cqw;
+            border-radius: 50%;
+            border: 1.2px solid #d6bb87;
+            box-shadow: 0 0 4px #d6bb8766;
+            z-index: 4;
+            pointer-events: none
+        }
+
+        #event .printedSwatchLabel {
+            position: absolute;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            font-size: 2.05cqw;
+            color: white;
+            text-shadow: 0 1px 2px #000, 0 0 4px #000, 0 0 6px #000;
+            z-index: 4;
+            pointer-events: none;
+            line-height: 1.12;
+            letter-spacing: -.01em
+        }
+
+        /* V31 – Integrated built-in cover image: version 3 selected by user. */
+        #cover {
+            perspective: 1400px
+        }
+
+        #cover .frame {
+            transform-style: flat;
+            isolation: isolate;
+            overflow: visible
+        }
+
+        #cover .golden-orbit {
+            position: absolute;
+            pointer-events: none;
+            z-index: 4;
+            overflow: visible;
+        }
+
+        #cover .golden-orbit .orbit-track {
+            fill: none;
+            stroke: #e5c78a;
+            stroke-width: .9;
+            opacity: .55
+        }
+
+        #cover .golden-orbit .orbit-halo {
+            fill: #ffd98c;
+            opacity: .32;
+            filter: blur(3px)
+        }
+
+        #cover .golden-orbit .orbit-core {
+            fill: #fff4ce
+        }
+
+        #cover .golden-orbit .orbit-seal {
+            fill: none;
+            stroke: #ffe2a2;
+            stroke-width: 1.3;
+            animation: orbit-seal 2.8s ease-in-out infinite;
+            transform-box: fill-box;
+            transform-origin: center
+        }
+
+        @keyframes orbit-seal {
+
+            0%,
+            100% {
+                opacity: .2;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: .8;
+                transform: scale(1.15)
+            }
+        }
+
+        #cover .frame.motion-open .golden-orbit {
+            opacity: 0;
+            transition: opacity .25s
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            #cover .golden-orbit {
+                display: none
+            }
+        }
+
+        /* V34: only the convex envelope silhouette scales; the original background never scales with it. */
+        #cover .envelope-breath-only {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            transform-origin: 51% 54.7%;
+            clip-path: polygon(21.6% 43.6%, 22.5% 43.45%, 76.9% 45.55%, 77.5% 46%, 78.85% 64.15%, 78.3% 64.7%, 21.15% 63.45%, 20.45% 63%);
+            animation: envelope-only-breath 3s ease-in-out infinite;
+            animation-play-state: paused
+        }
+
+        #cover .envelope-breath-only img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain
+        }
+
+        #cover.motion-active .envelope-breath-only {
+            animation-play-state: running
+        }
+
+        #cover .frame.motion-open .envelope-breath-only {
+            animation-play-state: paused
+        }
+
+        @keyframes envelope-only-breath {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.045)
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            #cover .envelope-breath-only {
+                display: none
+            }
+        }
+
+        #guest .portrait {
+            background: #fdfdfd;
+            z-index: 4;
+            font-size: 8cqw
+        }
+
+        #guest .guesttext {
+            gap: 1.35cqw;
+            overflow: visible;
+            color: #fff;
+            text-shadow: 0 1px 4px #020b19;
+            z-index: 4
+        }
+
+        #guest .guesttext strong {
+            color: #f5e6cc
+        }
+
+        #guest .guesttext span {
+            font-size: 3.25cqw
+        }
+
+        #guest .guesttext span:last-child {
+            letter-spacing: .08em
+        }
+
+        #guest .gala-halo {
+            position: absolute;
+            pointer-events: none;
+            border-radius: 50%;
+            border: 1px solid #ffe3a6;
+            box-shadow: 0 0 1.8cqw #e9c181;
+            animation: gala-pulse 3.5s ease-in-out infinite;
+            z-index: 3
+        }
+
+        @keyframes gala-pulse {
+
+            0%,
+            100% {
+                opacity: .18
+            }
+
+            50% {
+                opacity: .85
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            #guest .gala-halo {
+                animation: none;
+                opacity: .25
+            }
+        }
+
+        #guest .hot {
+            z-index: 5
+        }
+
+        #event .eventLiveText {
+            font-family: Lora, Georgia, serif;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 1.15;
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 4;
+            text-shadow: 0 1px 3px #020b19;
+        }
+
+        #event .eventLiveText.dressLive {
+            letter-spacing: .16em;
+        }
+
+        #event .hot {
+            z-index: 5;
+        }
+
+        /* V42 — isolated photographic toast and liquid motion. */
+        #thank .toast42 {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 4;
+            pointer-events: none;
+            overflow: hidden
+        }
+
+        #thank .toast42 .glass42,
+        #thank .toast42 .liquid42,
+        #thank .toast42 .wave42,
+        #thank .toast42 .bubble42,
+        #thank .toast42 .drop42,
+        #thank .toast42 .flash42 {
+            animation-play-state: paused
+        }
+
+        #thank.motion-active .toast42 * {
+            animation-play-state: running
+        }
+
+        #thank .glass42 {
+            animation: clink42L 1s cubic-bezier(.55, .08, .44, .97) infinite;
+            transform-origin: 150px 520px;
+            will-change: transform
+        }
+
+        #thank .glass42.right {
+            animation-name: clink42R;
+            transform-origin: 314px 520px
+        }
+
+        @keyframes clink42L {
+
+            0%,
+            100% {
+                transform: translateX(-11px) rotate(-6deg)
+            }
+
+            24% {
+                transform: translateX(-4px) rotate(-3.5deg)
+            }
+
+            38%,
+            42% {
+                transform: translateX(3px) rotate(1.2deg)
+            }
+
+            52% {
+                transform: translateX(-2px) rotate(-1deg)
+            }
+
+            70% {
+                transform: translateX(-11px) rotate(-6deg)
+            }
+        }
+
+        @keyframes clink42R {
+
+            0%,
+            100% {
+                transform: translateX(11px) rotate(6deg)
+            }
+
+            24% {
+                transform: translateX(4px) rotate(3.5deg)
+            }
+
+            38%,
+            42% {
+                transform: translateX(-3px) rotate(-1.2deg)
+            }
+
+            52% {
+                transform: translateX(2px) rotate(1deg)
+            }
+
+            70% {
+                transform: translateX(11px) rotate(6deg)
+            }
+        }
+
+        #thank .liquid42 {
+            animation: slosh42 1s cubic-bezier(.45, .05, .55, .95) infinite;
+            transform-box: fill-box;
+            transform-origin: center;
+            will-change: transform
+        }
+
+        #thank .right .liquid42 {
+            animation-name: slosh42R
+        }
+
+        @keyframes slosh42 {
+
+            0%,
+            100% {
+                transform: translateY(1px) rotate(-2deg)
+            }
+
+            20% {
+                transform: translateY(-5px) rotate(7deg)
+            }
+
+            40% {
+                transform: translateY(3px) rotate(-6deg)
+            }
+
+            58% {
+                transform: translateY(-1px) rotate(3deg)
+            }
+
+            75% {
+                transform: translateY(0) rotate(-1deg)
+            }
+        }
+
+        @keyframes slosh42R {
+
+            0%,
+            100% {
+                transform: translateY(1px) rotate(2deg)
+            }
+
+            20% {
+                transform: translateY(-5px) rotate(-7deg)
+            }
+
+            40% {
+                transform: translateY(3px) rotate(6deg)
+            }
+
+            58% {
+                transform: translateY(-1px) rotate(-3deg)
+            }
+
+            75% {
+                transform: translateY(0) rotate(1deg)
+            }
+        }
+
+        #thank .wave42 {
+            animation: wave42 1s ease-in-out infinite;
+            transform-box: fill-box;
+            transform-origin: center
+        }
+
+        @keyframes wave42 {
+
+            0%,
+            100% {
+                transform: translateY(1px) scaleX(1);
+                opacity: .45
+            }
+
+            24% {
+                transform: translateY(-5px) scaleX(1.08);
+                opacity: 1
+            }
+
+            42% {
+                transform: translateY(3px) scaleX(.96);
+                opacity: .75
+            }
+
+            62% {
+                transform: translateY(-1px) scaleX(1.03);
+                opacity: .88
+            }
+
+            78% {
+                transform: translateY(0) scaleX(1);
+                opacity: .6
+            }
+        }
+
+        #thank .bubble42 {
+            animation: bubble42 1.15s linear infinite;
+            animation-delay: var(--delay)
+        }
+
+        @keyframes bubble42 {
+            0% {
+                opacity: 0;
+                transform: translateY(10px) scale(.75)
+            }
+
+            15% {
+                opacity: .95
+            }
+
+            70% {
+                opacity: .7
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-30px) scale(1.1)
+            }
+        }
+
+        #thank .drop42 {
+            animation: drop42 1s cubic-bezier(.18, .72, .35, 1) infinite;
+            animation-delay: var(--delay, 0s);
+            transform-origin: 232px 385px;
+            filter: drop-shadow(0 0 6px rgba(255, 225, 160, .55))
+        }
+
+        @keyframes drop42 {
+
+            0%,
+            24%,
+            100% {
+                opacity: 0;
+                transform: translate(0, 0) scale(.18)
+            }
+
+            30% {
+                opacity: 1;
+                transform: translate(calc(var(--dx)*.28), calc(var(--dy)*.18)) scale(.95)
+            }
+
+            42% {
+                opacity: 1;
+                transform: translate(calc(var(--dx)*.78), calc(var(--dy)*.92)) scale(1.22)
+            }
+
+            56% {
+                opacity: .92;
+                transform: translate(calc(var(--dx)*1.25), calc(var(--dy)*1.45 - 12px)) scale(1.06)
+            }
+
+            72% {
+                opacity: 0;
+                transform: translate(calc(var(--dx)*1.55), calc(var(--dy)*1.75 + 14px)) scale(.38)
+            }
+        }
+
+        #thank .flash42 {
+            animation: flash42 1s ease-out infinite;
+            transform-origin: 232px 385px;
+            filter: drop-shadow(0 0 18px rgba(255, 235, 190, .9))
+        }
+
+        @keyframes flash42 {
+
+            0%,
+            24%,
+            100% {
+                opacity: 0;
+                transform: scale(.2)
+            }
+
+            31% {
+                opacity: 1;
+                transform: scale(.96)
+            }
+
+            38% {
+                opacity: .95;
+                transform: scale(1.28)
+            }
+
+            50% {
+                opacity: .42;
+                transform: scale(1.65)
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            #thank .toast42 {
+                display: none
+            }
+        }
+
+        /* V48: one gentle toast per entry, then approved still. */
+        #thank .toast42 {
+            animation: none;
+            opacity: 0
+        }
+
+        #thank .toast48-final {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            opacity: 1;
+            pointer-events: none
+        }
+
+        #thank .toast48-playing .toast48-final {
+            animation: toast48Reveal 1.1s linear both
+        }
+
+        #thank .toast48-playing .toast42 {
+            animation: toast48Clock 1.1s linear both
+        }
+
+        @keyframes toast48Clock {
+
+            0%,
+            72% {
+                opacity: 1
+            }
+
+            92%,
+            100% {
+                opacity: 0
+            }
+        }
+
+        @keyframes toast48Reveal {
+
+            0%,
+            70% {
+                opacity: 0
+            }
+
+            92%,
+            100% {
+                opacity: 1
+            }
+        }
+
+        #thank .toast42 .glass42 {
+            animation: none
+        }
+
+        #thank .toast48-playing .toast42 .glass42 {
+            animation: toast48Left .82s cubic-bezier(.42, 0, .28, 1) both
+        }
+
+        #thank .toast48-playing .toast42 .glass42.right {
+            animation-name: toast48Right
+        }
+
+        @keyframes toast48Left {
+            0% {
+                transform: translateX(-8px) rotate(-4deg)
+            }
+
+            88%,
+            100% {
+                transform: none
+            }
+        }
+
+        @keyframes toast48Right {
+            0% {
+                transform: translateX(8px) rotate(4deg)
+            }
+
+            88%,
+            100% {
+                transform: none
+            }
+        }
+
+        #thank .toast42 .liquid42,
+        #thank .toast42 .wave42,
+        #thank .toast42 .bubble42,
+        #thank .toast42 .drop42,
+        #thank .toast42 .flash42 {
+            animation: none
+        }
+
+        #thank .toast42 .drop42,
+        #thank .toast42 .flash42 {
+            opacity: 0
+        }
+
+        #thank .toast48-playing .toast42 .flash42 {
+            animation: toast48Flash 1.1s linear both
+        }
+
+        @keyframes toast48Flash {
+
+            0%,
+            65%,
+            100% {
+                opacity: 0
+            }
+
+            75% {
+                opacity: .65
+            }
+
+            85% {
+                opacity: .2
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            #thank .toast48-final {
+                opacity: 1 !important
+            }
+
+            #thank .toast42 {
+                display: none !important
+            }
+        }
+
+        /* V53: shared mouse tilt; artwork and inner animations unchanged. */
+        .frame {
+            transition: transform .22s ease-out
+        }
+
+        #thank .thank54line {
+            z-index: 5;
+            color: #F5E6CC;
+            font-family: Lora, Georgia, serif;
+            font-weight: 600;
+            white-space: nowrap;
+            line-height: 1.15;
+            pointer-events: none;
+            text-shadow: 0 1px 3px #031020;
+        }
+
+
+        /* V64: agenda only; same Lora family as V63, matching original ~33px text at 928px width. */
+        #agenda .agenda64time,
+        #agenda .agenda64label {
+            font-family: Lora, Georgia, serif;
+            font-weight: 400;
+            font-size: 3.55cqw;
+            line-height: 1.12;
+            color: #fff;
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 1
+        }
+
+        #agenda .agenda64label {
+            justify-content: flex-start;
+            text-align: left
+        }
+
+        /* V66: hiện ảnh bìa ngay trong lúc chờ dữ liệu khách. */
+        #boot43 {
+            background: url(assets/pages/cover.webp) center / contain no-repeat
+        }
+
+        #boot43 .status {
+            align-self: end;
+            margin-bottom: 6dvh;
+            background: #030d20cc;
+            border-radius: 12px
+        }
+    </style>
+</head>
+
+<body>
+    <main id="main">
+        <section id="boot43">
+            <div class="status" role="status">Đang tải thư mời…</div>
+        </section>
+    </main>
+    <script>(function () { try { history.scrollRestoration = 'manual' } catch (e) { }; var m = document.getElementById('main'); function fail() { if (!window.YEP_HALT && !m.querySelector('.frame')) { var b = document.createElement('button'); b.className = 'btn'; b.textContent = 'Tải lại thư mời'; b.onclick = function () { location.reload() }; var n = document.createElement('div'); n.className = 'status'; n.textContent = 'Chưa thể khởi tạo thư mời. Vui lòng thử lại.'; n.append(b); var sec = document.createElement('section'); sec.append(n); m.replaceChildren(sec); } } window.addEventListener('error', function (e) { if (e instanceof ErrorEvent) fail() }); window.addEventListener('unhandledrejection', fail); setTimeout(function () { if (!m.querySelector('.frame') && !m.querySelector('#cover')) fail() }, 15000) })();</script>
+    <audio id="audio" loop preload="none"></audio><button id="music" class="music" hidden
+        aria-label="Bật tắt nhạc">♫</button>
+    <script src="config.js"></script>
+    <script>
+        // Lấy dữ liệu khách từ Apps Script API theo mã k trong link, rồi mới chạy app.js.
+        function yepApi(params) {
+            var q = new URLSearchParams(Object.assign({ api: "1" }, params));
+            return fetch(window.YEP_API + "?" + q, { cache: "no-store" })
+                .then(function (r) { if (!r.ok) throw Error("HTTP " + r.status); return r.json(); })
+                .then(function (j) { if (!j.ok) throw Error(j.error || "Lỗi máy chủ"); return j.data; });
+        }
+        (function () {
+            var boot = document.querySelector("#boot43 .status");
+            var k = new URLSearchParams(location.search).get("k") || "";
+            if (!/^[a-f0-9]{64}$/i.test(k)) {
+                window.YEP_HALT = true;
+                boot.textContent = "Vui lòng mở thư mời bằng link cá nhân trong email của Ban tổ chức.";
+                return;
+            }
+            var app = document.createElement("script");
+            app.src = "app.js";
+            yepApi({ k: k }).then(function (data) {
+                window.YEP_DATA = data;
+                document.body.appendChild(app);
+            }).catch(function (err) {
+                console.error("ANT YEP - API", err);
+                window.YEP_HALT = true;
+                boot.textContent = "Không mở được thư mời. Vui lòng kiểm tra lại link trong email hoặc liên hệ Ban tổ chức.";
+            });
+        })();
+    </script>
+</body>
+
+</html>
