@@ -1535,16 +1535,18 @@
             var boot = document.querySelector("#boot43 .status");
             var params = new URLSearchParams(location.search);
             var k = params.get("k") || "";
-            // Bản demo (?demo): dữ liệu khách mẫu, không gọi Apps Script.
+            // Bản demo (?demo): dữ liệu chụp lại từ thư mời của một khách, không gọi Apps Script.
             if (params.has("demo")) {
                 yepApi = function () { return Promise.reject(Error("demo")); };
                 window.YEP_DATA = {
-                    k: "", name: "Nguyễn Văn An", displayName: "Mr. Nguyễn Văn An",
-                    title: "Giám đốc", company: "ANT GROUP", avatar: "",
+                    k: "", name: "Phan Đoàn Châu Anh", displayName: "Ms. Phan Đoàn Châu Anh",
+                    title: "Hành chính - Tuyển dụng", company: "ANT GROUP", avatar: "",
                     assets: Object.assign({
                         MAP_URL: "https://www.google.com/maps/place/Thanh+Th%E1%BB%A7y+Palace/@20.979913,105.8450875,17z"
+,
+                        AVATAR: "assets/demo/avatar.jpg"
                     }, YEP_LOGOS),
-                    available: []
+                    available: ["AVATAR"]
                 };
                 var demo = document.createElement("script");
                 demo.src = "app.js?v=70";

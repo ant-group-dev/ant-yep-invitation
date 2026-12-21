@@ -1,7 +1,7 @@
 # ANT GROUP – Thư mời Year End Party 2026
 
 Thư mời cá nhân cho từng khách tại **https://gala.ant-group.net/?k=&lt;mã&gt;**.
-Bản demo với khách mẫu, không cần Sheet: **https://gala.ant-group.net/?demo**.
+Bản demo tĩnh (dữ liệu chụp lại từ thư mời của Ms. Phan Đoàn Châu Anh), không cần Sheet: **https://gala.ant-group.net/?demo**.
 
 - **Giao diện** (`docs/`) chạy trên GitHub Pages: ảnh và code là file tĩnh, có CDN và cache.
 - **Dữ liệu khách** lấy từ Google Sheet qua Apps Script (`apps-script/`), chạy dưới dạng API JSON.
