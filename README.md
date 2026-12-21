@@ -12,7 +12,7 @@ Thư mời cá nhân cho từng khách tại **https://gala.ant-group.net/?k=&lt
 | --- | --- |
 | `docs/index.html` | Trang thư mời: CSS, bộ tải dữ liệu theo `?k=` |
 | `docs/app.js` | Dựng 6 trang thư mời, hiệu ứng, nhạc |
-| `docs/config.js` | `YEP_API`: URL Web App Apps Script (kết thúc `/exec`) |
+| `docs/config.js` | `YEP_API`: URL Web App Apps Script (kết thúc `/exec`). Sửa file này hoặc `app.js` thì tăng `?v=` trong `index.html` để không dính cache |
 | `docs/assets/` | Ảnh nền trang (`pages/`), logo (`logos/`, đổi logo thì thay file ở đây), logo vá (`brand/`), header, ly rượu (`toast/`) |
 | `docs/CNAME` | Domain riêng `gala.ant-group.net` |
 | `apps-script/Code.js` | Menu trong Sheet (tạo link, gửi email, kiểm tra link) và API `doGet` |
